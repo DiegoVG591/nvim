@@ -32,7 +32,7 @@ return {
             -- Keymaps for diagnostics
             nmap('g[', vim.diagnostic.goto_prev, 'Go to previous diagnostic')
             nmap('g]', vim.diagnostic.goto_next, 'Go to next diagnostic')
-            nmap('<leader>e', vim.diagnostic.open_float, 'Show diagnostic [e]rror messages')
+            -- nmap('<leader>e', vim.diagnostic.open_float, 'Show diagnostic [e]rror messages') -- TODO: Find a good remap for it
             nmap('<leader>q', vim.diagnostic.setloclist, 'Open diagnostic [q]uickfix list')
 
             -- Create a command to format the buffer on demand
@@ -81,10 +81,30 @@ return {
         vim.lsp.config("jdtls", {
             init_options = {
                 settings = {
-                    ["java.imports.gradle.wrapper.checksums"] = { { sha256 = '7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d', allowed = true } },
-                    ["java.import.gradle.java.home"] = '/home/krieg/.nix-profile/lib/openjdk',
-                    ["java.project.referencedLibraries"] = { "library/**/*.jar", "lib/**/*.jar" },
-                }
+                    java = {
+                        imports = {
+                            gradle = {
+                                wrapper = {
+                                    checksums = {
+                                        { sha256 = '7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d', allowed = true }
+                                    },
+                                }
+                            }
+                        },
+                        import = {
+                            gradle = {
+                                java = {
+                                    home = '/home/krieg/.nix-profile/lib/openjdk',
+                                }
+                            }
+                        },
+                        project = {
+                            referencedLibraries = {
+                                "library/**/*.jar", "lib/**/*.jar"
+                            },
+                        },
+                    },
+                },
             },
         })
 
