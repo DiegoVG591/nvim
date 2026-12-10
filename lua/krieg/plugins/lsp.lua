@@ -79,32 +79,12 @@ return {
             }
         })
         vim.lsp.config("jdtls", {
+            settings = {
+                ["java.imports.gradle.wrapper.checksums"] = { { sha256 = '7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d', allowed = true } },
+                ["java.import.gradle.java.home"] = '/home/krieg/.nix-profile/lib/openjdk',
+                ["java.project.referencedLibraries"] = { "library/**/*.jar", "lib/**/*.jar" },
+            },
             init_options = {
-                settings = {
-                    java = {
-                        imports = {
-                            gradle = {
-                                wrapper = {
-                                    checksums = {
-                                        { sha256 = '7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d', allowed = true }
-                                    },
-                                }
-                            }
-                        },
-                        import = {
-                            gradle = {
-                                java = {
-                                    home = '/home/krieg/.nix-profile/lib/openjdk',
-                                }
-                            }
-                        },
-                        project = {
-                            referencedLibraries = {
-                                "library/**/*.jar", "lib/**/*.jar"
-                            },
-                        },
-                    },
-                },
             },
         })
 
